@@ -1,0 +1,40 @@
+
+# Local database and application configuration
+/config.php
+/mail_config.php
+
+# Database backups and SQL exports
+/database backup/
+/*.sql
+*.sql
+
+# Composer dependencies (reinstall using composer install)
+/vendor/
+
+# PHP logs and temporary files
+*.log
+*.tmp
+*.temp
+
+# Local environment and secret files
+.env
+.env.*
+*.pem
+*.key
+*.crt
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Backup and temporary copies
+*.bak
+*.old
+*.backup
+*.orig
+*.swp
+*.swo
+/css/style_backup.css

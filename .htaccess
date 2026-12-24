@@ -1,0 +1,24 @@
+
+# Disable directory listing
+Options -Indexes
+
+# Protect sensitive configuration and dependency files
+<FilesMatch "^(config\.php|mail_config\.php|composer\.(json|lock))$">
+    Require all denied
+</FilesMatch>
+
+# Block access to private files and backups
+<FilesMatch "\.(sql|log|ini|bak|old|backup|env|conf|zip|tar|gz|pem|key|crt|swp|swo|orig|save|tmp)$">
+    Require all denied
+</FilesMatch>
+
+# Block access to hidden files
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Block direct web access to Composer dependencies
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^vendor/ - [F,L]
+</IfModule>
